@@ -358,9 +358,7 @@ export default function InvoicePage() {
   const [customerAddress, setCustomerAddress] = useState("");
 
   const [invoiceNumber, setInvoiceNumber] = useState("INV-001");
-  const [date, setDate] = useState(
-    new Date().toISOString().split("T")[0]
-  );
+  const [date, setDate] = useState("");
   const [dueDate, setDueDate] = useState("");
 
   const [currency, setCurrency] = useState<Currency>("INR");
@@ -393,6 +391,10 @@ export default function InvoicePage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loadingProfile, setLoadingProfile] = useState(true);
+
+  useEffect(() => {
+    setDate(new Date().toISOString().split("T")[0]);
+  }, []);
 
   const formatMoney = (amount: number) => {
     const formatted = new Intl.NumberFormat(currencies[currency].locale, {
@@ -565,6 +567,10 @@ export default function InvoicePage() {
 
     if (!invoiceNumber.trim()) {
       return "Please enter an invoice number.";
+    }
+
+    if (!date) {
+      return "Please select an invoice date.";
     }
 
     if (items.some((item) => !item.description.trim())) {
@@ -948,7 +954,7 @@ export default function InvoicePage() {
                   <input
                     type="date"
                     value={dueDate}
-                    min={date}
+                    min={date || undefined}
                     onChange={(e) => setDueDate(e.target.value)}
                     className={inputClass}
                   />
@@ -1231,7 +1237,7 @@ export default function InvoicePage() {
 
             <button
               onClick={saveInvoice}
-              disabled={saving || loadingProfile}
+              disabled={saving || loadingProfile || !date}
               className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-[#315BE8] px-4 py-3 text-xs font-bold text-white transition hover:bg-[#2449C5] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving ? (
@@ -1244,7 +1250,8 @@ export default function InvoicePage() {
 
             <button
               onClick={downloadCurrentInvoice}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-[#E5E2D9] px-4 py-3 text-xs font-bold text-[#55564F] transition hover:bg-[#F8F7F2]"
+              disabled={!date}
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-[#E5E2D9] px-4 py-3 text-xs font-bold text-[#55564F] transition hover:bg-[#F8F7F2] disabled:opacity-60"
             >
               <Download size={15} />
               Download without saving

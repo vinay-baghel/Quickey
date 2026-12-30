@@ -564,8 +564,7 @@ export default function HomePage() {
               <Link href="/sign-in" className="transition hover:text-[#E76B45]">Login</Link>
             )}
           </div>
-
-          <p className="text-[10px] text-[#98968B]">© {new Date().getFullYear()} Quickey AI. Made to simplify.</p>
+<p className="text-[10px] text-[#98968B]">© 2026 Quickey AI. Made to simplify.</p>
         </div>
       </footer>
 

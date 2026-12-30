@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -28,7 +29,7 @@ const emptyForm = {
   title: "",
   amount: "",
   category: "Food",
-  date: new Date().toISOString().split("T")[0],
+  date: "",
   payment: "UPI",
 };
 
@@ -40,6 +41,8 @@ export default function ExpenseTrackerPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [currentMonth, setCurrentMonth] = useState("");
+  const [todayDate, setTodayDate] = useState("");
 
   async function fetchExpenses() {
     try {
@@ -47,7 +50,6 @@ export default function ExpenseTrackerPage() {
       setError("");
 
       const response = await fetch("/api/expenses");
-
       const data = await response.json();
 
       if (!response.ok) {
@@ -74,13 +76,24 @@ export default function ExpenseTrackerPage() {
   }
 
   useEffect(() => {
+    const today = new Date().toISOString().split("T")[0];
+
+    setTodayDate(today);
+    setCurrentMonth(today.slice(0, 7));
+
+    setForm((previous) => ({
+      ...previous,
+      date: previous.date || today,
+    }));
+
     fetchExpenses();
   }, []);
 
-  const currentMonth = new Date().toISOString().slice(0, 7);
-
   const monthlyExpenses = useMemo(
-    () => expenses.filter((expense) => expense.date.startsWith(currentMonth)),
+    () =>
+      expenses.filter((expense) =>
+        expense.date.startsWith(currentMonth)
+      ),
     [expenses, currentMonth]
   );
 
@@ -167,7 +180,7 @@ export default function ExpenseTrackerPage() {
         setExpenses((previous) => [newExpense, ...previous]);
       }
 
-      setForm(emptyForm);
+      setForm({ ...emptyForm, date: todayDate });
       setEditingId(null);
       setShowForm(false);
     } catch (err) {
@@ -258,7 +271,7 @@ export default function ExpenseTrackerPage() {
 
           <button
             onClick={() => {
-              setForm(emptyForm);
+              setForm({ ...emptyForm, date: todayDate });
               setEditingId(null);
               setShowForm(true);
             }}
@@ -272,10 +285,7 @@ export default function ExpenseTrackerPage() {
         {error && (
           <div className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[12px] text-red-700">
             <span>{error}</span>
-            <button
-              onClick={() => setError("")}
-              aria-label="Dismiss error"
-            >
+            <button onClick={() => setError("")} aria-label="Dismiss error">
               <X size={16} />
             </button>
           </div>
@@ -551,8 +561,7 @@ export default function ExpenseTrackerPage() {
                         </p>
 
                         <p className="mt-1 text-[10px] text-[#929087]">
-                          {expense.category} · {expense.date} ·{" "}
-                          {expense.payment}
+                          {expense.category} · {expense.date} · {expense.payment}
                         </p>
                       </div>
                     </div>
