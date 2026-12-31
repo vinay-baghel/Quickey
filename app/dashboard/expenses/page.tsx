@@ -79,7 +79,7 @@ export default function ExpenseTrackerPage() {
     const today = new Date().toISOString().split("T")[0];
 
     setTodayDate(today);
-    setCurrentMonth(today.slice(0, 7));
+   setCurrentMonth(new Date().toISOString().slice(0, 7));
 
     setForm((previous) => ({
       ...previous,
