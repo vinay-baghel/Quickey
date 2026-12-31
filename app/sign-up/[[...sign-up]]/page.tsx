@@ -9,7 +9,7 @@ export default function SignUpPage() {
           <div className="text-sm text-white">Loading sign up...</div>
         }
       >
-        <SignUp />
+        <SignUp forceRedirectUrl="/dashboard" />
       </Suspense>
     </div>
   );

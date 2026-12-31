@@ -9,7 +9,7 @@ export default function SignInPage() {
           <div className="text-sm text-white">Loading sign in...</div>
         }
       >
-        <SignIn />
+        <SignIn forceRedirectUrl="/dashboard" />
       </Suspense>
     </div>
   );
