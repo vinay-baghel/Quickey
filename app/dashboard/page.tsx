@@ -3,6 +3,7 @@
 
 import { useMemo, useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { UserButton } from "@clerk/nextjs";
 import {
   ArrowUpRight,
@@ -249,9 +250,12 @@ export default function DashboardPage() {
         {/* SIDEBAR */}
         <aside className="hidden w-[225px] shrink-0 flex-col bg-[#23251F] px-5 py-6 text-white md:flex">
           <Link href="/" className="mb-14 flex items-center gap-2.5 px-1">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4D66D] text-[#24241F]">
-              <Command size={19} strokeWidth={2.7} />
-            </div>
+             <Image
+              src="/FullLogo_Transparent.png"
+              alt="Quickey Logo"
+              width={50}
+              height={50}
+            />
             <span className="text-[21px] font-black tracking-[-1.4px]">
               Quickey<span className="text-[#F4D66D]">.</span>
             </span>
@@ -295,12 +299,7 @@ export default function DashboardPage() {
 
           <div className="mt-auto">
             <div className="rounded-xl border border-white/10 bg-white/[0.06] p-4">
-              <div className="flex items-center gap-2 text-[#F4D66D]">
-                <Sparkles size={15} />
-                <span className="text-[10px] font-bold tracking-wider">
-                  A LITTLE REMINDER
-                </span>
-              </div>
+             
               <p className="mt-3 text-[13px] font-semibold leading-5">
                 Progress over perfection.
               </p>
@@ -501,7 +500,7 @@ export default function DashboardPage() {
                     onClick={() => handleNavigation("ALL")}
                     className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#24251F] px-5 py-3 text-[11px] font-bold text-white transition hover:bg-[#315BE8]"
                   >
-                    Explore your toolbox
+                     Tutorials
                     <ArrowUpRight size={15} />
                   </button>
                 </div>
@@ -673,9 +672,7 @@ export default function DashboardPage() {
             {/* BOTTOM STRIP */}
             <section className="mt-9 flex flex-col justify-between gap-4 border-t border-[#E5E2D9] pt-5 sm:flex-row sm:items-center">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4D66D]">
-                  <Sparkles size={17} />
-                </div>
+                
                 <div>
                   <p className="text-[11px] font-bold">
                     Something new is on its way.

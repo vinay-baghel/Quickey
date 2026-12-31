@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+
 import {
   ArrowDown,
   ArrowUpRight,
@@ -25,7 +26,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { UserButton, useUser } from "@clerk/nextjs";
-
+import Image from "next/image";
 const tools = [
   {
     number: "01",
@@ -146,9 +147,12 @@ export default function HomePage() {
       {/* NAVBAR */}
       <nav className="relative z-50 mx-auto flex max-w-[1440px] items-center justify-between px-6 py-5 sm:px-10 lg:px-16">
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#25261F] text-[#F5D46D]">
-            <Command size={19} strokeWidth={2.5} />
-          </div>
+          <Image
+  src="/FullLogo_Transparent.png"
+  alt="Quickey Logo"
+  width={50}
+  height={50}
+/>
           <span className="text-[21px] font-black tracking-[-1.2px]">
             Quickey<span className="text-[#E76B45]">.</span>
           </span>
@@ -232,9 +236,7 @@ export default function HomePage() {
         <div className="relative grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div>
             <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-[#E8E3D5] bg-white/70 px-3.5 py-2">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#F5D46D]">
-                <Sparkles size={11} />
-              </span>
+              
               <span className="text-[10px] font-extrabold uppercase tracking-[1.5px] text-[#65645B]">
                 Your everyday productivity space
               </span>
@@ -546,9 +548,12 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-[1312px] flex-col justify-between gap-8 sm:flex-row sm:items-center">
           <div>
             <Link href="/" className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#25261F] text-[#F5D46D]">
-                <Command size={16} />
-              </div>
+               <Image
+  src="/FullLogo_Transparent.png"
+  alt="Quickey Logo"
+  width={50}
+  height={50}
+/>
               <span className="text-[19px] font-black tracking-[-1px]">Quickey<span className="text-[#E76B45]">.</span></span>
             </Link>
             <p className="mt-3 text-[11px] text-[#89877D]">Make room for better things.</p>
